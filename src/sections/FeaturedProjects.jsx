@@ -8,9 +8,7 @@ const projects = [
       "A beautiful digital wedding experience featuring event details, RSVP, and a gifting registry.",
     stack: ["React", "Tailwind CSS", "Paystack", "Supabase"],
     number: "01",
-    visual: "from-rose-950 via-[#3b172b] to-[#171326]",
-    accent: "text-rose-300",
-    type: "LOVE, CELEBRATED.",
+    screenshot: "/images/projects/egogo.png",
     link: "https://egogolovestory.vercel.app/",
   },
   {
@@ -20,9 +18,7 @@ const projects = [
       "A personalised celebration website created to make a special milestone memorable.",
     stack: ["React", "Tailwind CSS", "Supabase"],
     number: "02",
-    visual: "from-[#253b36] via-[#18332f] to-[#101d25]",
-    accent: "text-emerald-300",
-    type: "A LIFE WORTH CELEBRATING.",
+    screenshot: "/images/projects/cherish-ayo.png",
     link: "https://cherishayo.vercel.app/",
   },
   {
@@ -32,9 +28,7 @@ const projects = [
       "A professional online presence designed to introduce the brand, communicate its offerings and connect with its audience.",
     stack: ["React", "JavaScript", "Tailwind CSS", "Responsive Design"],
     number: "03",
-    visual: "from-[#263a4c] via-[#1b2c3d] to-[#101923]",
-    accent: "text-sky-300",
-    type: "BUILDING GLOBAL CONNECTIONS.",
+    screenshot: "/images/projects/assuch-global.png",
     link: "https://assuchglobal.com/",
   },
   {
@@ -44,9 +38,7 @@ const projects = [
       "A digital platform for the Nigerian Airspace Management Agency, providing an online presence for the organisation and its services.",
     stack: ["React", "JavaScript", "Responsive Design"],
     number: "04",
-    visual: "from-[#253a24] via-[#263a2e] to-[#111f20]",
-    accent: "text-lime-300",
-    type: "INNOVATION IN AVIATION.",
+    screenshot: "/images/projects/nama.png",
     link: "https://nama.gov.ng/",
   },
   {
@@ -56,9 +48,7 @@ const projects = [
       "A stylish online presence for a makeup artist brand, designed to showcase its identity and services.",
     stack: ["React", "Node.js", "Express.js", "MongoDB"],
     number: "05",
-    visual: "from-[#49333d] via-[#30242d] to-[#171923]",
-    accent: "text-pink-200",
-    type: "BEAUTY IN EVERY DETAIL.",
+    screenshot: "/images/projects/aurelle-beauty.png",
     link: "https://aurelle-beautys.vercel.app/",
   },
 ];
@@ -66,38 +56,37 @@ const projects = [
 function ProjectCard({ project }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-[#243954] bg-[#101b2b] transition duration-300 hover:-translate-y-1 hover:border-[#00D5FF]/50">
-      <div
-        className={`relative flex aspect-16/10 items-center justify-center overflow-hidden bg-linear-to-br ${project.visual} p-8`}
-      >
-        <div className="absolute left-5 top-5 text-xs tracking-widest text-white/50">
+      {/* Website Screenshot */}
+      <div className="relative aspect-16/10 overflow-hidden bg-[#14243A]">
+        <img
+          src={project.screenshot}
+          alt={`${project.name} website preview`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+        />
+
+        <div className="absolute inset-0 bg-linear-to-t from-[#080D18]/70 via-transparent to-transparent" />
+
+        <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-[#080D18]/70 px-3 py-1.5 text-xs tracking-wider text-white backdrop-blur-md">
           PROJECT / {project.number}
-        </div>
+        </span>
 
-        <div className="absolute bottom-5 right-5 text-xs text-white/40">
+        <span className="absolute bottom-5 right-5 text-xs font-semibold tracking-widest text-white/80">
           DEVMIRACLE
-        </div>
-
-        <div className="text-center transition duration-500 group-hover:scale-105">
-          <p
-            className={`mb-3 text-[10px] font-semibold tracking-[0.4em] ${project.accent}`}
-          >
-            {project.type}
-          </p>
-          <h3 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-            {project.name}
-          </h3>
-          <div className="mx-auto mt-5 h-px w-16 bg-white/40" />
-        </div>
-
-        <div className="absolute inset-0 border-12 border-white/2 transition group-hover:border-white/6" />
+        </span>
       </div>
 
+      {/* Project Details */}
       <div className="p-6 md:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00D5FF]">
           {project.category}
         </p>
 
-        <p className="mt-4 min-h-21 leading-7 text-[#A9B9CF]">
+        <h3 className="mt-3 text-2xl font-bold text-[#EAF3FF]">
+          {project.name}
+        </h3>
+
+        <p className="mt-3 min-h-21 leading-7 text-[#A9B9CF]">
           {project.description}
         </p>
 
@@ -116,6 +105,7 @@ function ProjectCard({ project }) {
           <span className="text-sm font-medium text-[#EAF3FF]">
             View project
           </span>
+
           <a
             href={project.link}
             target="_blank"
@@ -140,10 +130,12 @@ export default function FeaturedProjects() {
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#00D5FF]">
               Selected work
             </p>
+
             <h2 className="max-w-2xl text-4xl font-bold leading-tight text-[#EAF3FF] md:text-5xl">
               Ideas I've brought{" "}
               <span className="text-[#00D5FF]">to life.</span>
             </h2>
+
             <p className="mt-5 max-w-xl leading-7 text-[#A9B9CF]">
               A selection of digital experiences, creative concepts and
               platforms built with purpose.
@@ -158,7 +150,7 @@ export default function FeaturedProjects() {
           </a>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
