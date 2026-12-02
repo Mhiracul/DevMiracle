@@ -17,30 +17,48 @@ export default function Contact() {
   });
 
   const [submitted, setSubmitted] = useState(false);
-
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setSubmitError("");
 
-    const subject = encodeURIComponent(`New Project Inquiry - ${form.service}`);
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          "form-name": "project-inquiry",
+          ...form,
+        }).toString(),
+      });
 
-    const body = encodeURIComponent(
-      `Hello DevMiracle,
+      if (!response.ok) {
+        throw new Error("Something went wrong. Please try again.");
+      }
 
-Name: ${form.name}
-Email: ${form.email}
-Service: ${form.service}
-Budget: ${form.budget}
-
-Project Details:
-${form.message}`,
-    );
-
-    window.location.href = `mailto:hello@devmiracle.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+      setSubmitted(true);
+      setForm({
+        name: "",
+        email: "",
+        service: "",
+        budget: "",
+        message: "",
+      });
+    } catch (error) {
+      setSubmitError(
+        "Your inquiry could not be sent. Please try again or contact me on WhatsApp.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputStyle =
@@ -72,7 +90,7 @@ ${form.message}`,
 
           <div className="mt-10 space-y-5">
             <a
-              href="mailto:hello@devmiracle.com"
+              href="mailto:contact@devmiracle.com.ng"
               className="flex items-center gap-4 text-[#EAF3FF] transition hover:text-[#00D5FF]"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#243954] bg-[#14243A] text-[#00D5FF]">
@@ -81,7 +99,7 @@ ${form.message}`,
               <span>
                 <span className="block text-xs text-[#A9B9CF]">Email me</span>
                 <span className="mt-1 block font-medium">
-                  hello@devmiracle.com
+                  contact@devmiracle.com.ng
                 </span>
               </span>
             </a>
@@ -110,11 +128,11 @@ ${form.message}`,
             <div className="flex min-h-100 flex-col items-center justify-center text-center">
               <CheckCircle2 size={48} className="text-[#00D5FF]" />
               <h3 className="mt-5 text-2xl font-bold text-[#EAF3FF]">
-                Your email is ready!
+                Your inquiry has been sent!{" "}
               </h3>
               <p className="mt-3 max-w-sm leading-7 text-[#A9B9CF]">
-                Your email application should open with your inquiry. Send the
-                email to complete your request.
+                Thank you for reaching out! I've received your project inquiry
+                and will get back to you soon.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -132,7 +150,12 @@ ${form.message}`,
                 Share a few details and let's get started.
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <form
+                name="project-inquiry"
+                onSubmit={handleSubmit}
+                className="mt-8 space-y-5"
+              >
+                <input type="hidden" name="form-name" value="project-inquiry" />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label className="mb-2 block text-sm text-[#A9B9CF]">
@@ -226,11 +249,17 @@ ${form.message}`,
                   />
                 </div>
 
+                {submitError && (
+                  <p className="text-sm text-red-400">{submitError}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D5FF] px-6 py-4 font-bold text-[#080D18] transition hover:bg-[#66e8ff]"
+                  disabled={submitting}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00D5FF] px-6 py-4 font-bold text-[#080D18] transition hover:bg-[#66e8ff] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Send project inquiry <Send size={18} />
+                  {submitting ? "Sending..." : "Send project inquiry"}
+                  {!submitting && <Send size={18} />}
                 </button>
               </form>
             </>
